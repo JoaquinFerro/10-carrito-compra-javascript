@@ -9,10 +9,11 @@ Este proyecto es la décima pieza de mi portafolio, después de `01-curriculum-f
 Practicar los fundamentos de JavaScript en el navegador mediante un contador de compras interactivo:
 
 - Selección de elementos del DOM con `document.querySelector`
-- Manejo de eventos con `onclick`
-- Actualización dinámica de contenido con `innerHTML` / `textContent`
+- Manejo de eventos con `addEventListener`
+- Actualización dinámica de contenido con `textContent`
 - Control de estado mediante variables (`let` y `const`)
 - Lógica condicional para evitar valores negativos
+- Refactorización de código aplicando el principio DRY (Don't Repeat Yourself)
 
 ## 🛠️ Tecnologías usadas
 
@@ -21,6 +22,7 @@ Practicar los fundamentos de JavaScript en el navegador mediante un contador de 
 - JavaScript (ES6+) — manipulación del DOM, eventos y lógica de estado
 - Flexbox — distribución de la tarjeta y alineación de botones
 - Git y GitHub — control de versiones y publicación del portafolio
+- GitHub Pages — despliegue de la versión en vivo
 
 ## 📁 Estructura del proyecto
 
@@ -30,6 +32,7 @@ Practicar los fundamentos de JavaScript en el navegador mediante un contador de 
 ├── estilos.css         ← estilos, Flexbox y efectos visuales
 ├── index.js            ← lógica del carrito (DOM y eventos)
 ├── laptop.jpg          ← imagen local del producto
+├── .gitignore          ← exclusión de archivos de editor
 └── README.md
 ```
 
@@ -42,13 +45,15 @@ Tarjeta del producto (`.card`)
 - Precio base dinámico inyectado desde JavaScript (`$400000`)
 - Fila de cantidad con botones `+` y `-` centrados en el espacio derecho
 - Bloque de "Total a pagar" integrado dentro de la tarjeta con línea divisoria
+- Fondo verde claro (`#e2efc8`) en el `body` para resaltar la tarjeta
 
 Lógica del carrito (`index.js`)
 
-- Estado inicial: cantidad `0` y total vacío
+- Estado inicial: cantidad `0` y total `$0`
 - Botón `+`: incrementa la cantidad y multiplica por el precio unitario
 - Botón `-`: decrementa la cantidad solo si es mayor a `0`
 - Prevención de valores negativos (la cantidad nunca baja de `0`)
+- Función auxiliar `actualizarVista()` que centraliza la actualización del DOM
 
 ## 🧠 Aprendizajes
 
@@ -56,11 +61,11 @@ Manipulación del DOM:
 
 - Uso de `document.querySelector` con selectores de ID (`#suma`, `#resta`) y clase (`.cantidad`, `.valor-total`, `.precio-inicial`).
 - Actualización de la interfaz sin recargar la página.
-- Diferencia entre inicializar valores en el HTML vs. inyectarlos desde JavaScript.
+- Diferencia entre `innerHTML` y `textContent` (este último es más seguro y rápido para texto plano).
 
 Manejo de eventos y estado:
 
-- Asignación de funciones anónimas a `onclick` para capturar clics.
+- Uso de `addEventListener('click', ...)` en lugar de `onclick`, permitiendo múltiples listeners y un código más moderno.
 - Uso de `let` para variables mutables (`valorCantidad`) y `const` para referencias fijas (precio, elementos del DOM).
 - Operadores de incremento/decremento (`++`, `--`) y control condicional (`if`) para la lógica del carrito.
 
@@ -73,14 +78,16 @@ Diseño y estilos:
 
 Refactorización y buenas prácticas:
 
-- Comentarios estructurados en CSS (secciones numeradas, estilo consistente con el proyecto anterior).
-- Preparación del repositorio para documentar la evolución: versión base fiel al ejercicio y versión refactorizada (mejoras de accesibilidad y semántica).
+- Creación de la función `actualizarVista()` para evitar duplicar la lógica de actualización entre los botones (principio DRY).
+- Comentarios estructurados en CSS y JS (secciones numeradas, estilo consistente con proyectos anteriores).
+- Historial de Git limpio con commits semánticos (`feat`, `docs`, `style`, `refactor`).
+- Exclusión de `.vscode/` mediante `.gitignore`.
 
 ## 📅 Línea de tiempo
 
 - 2024 — Ejercicio original del Módulo de Introducción a JavaScript en Desafío Latam
 - Diciembre 2026 — Limpieza de HTML/CSS, integración del total en la tarjeta, corrección de imagen local y mejoras visuales
-- Diciembre 2026 — Publicado en GitHub como pieza de portafolio
+- Diciembre 2026 — Refactorización de JavaScript (`addEventListener`, `textContent`, `actualizarVista`) y publicación en GitHub Pages
 
 ## 👤 Autor
 
