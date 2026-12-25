@@ -1,25 +1,57 @@
+/* ==========================================================================
+   1. REFERENCIAS AL DOM
+   ========================================================================== */
+
+/* Capturamos los elementos del HTML que vamos a modificar */
 const suma = document.querySelector('#suma');
 const resta = document.querySelector('#resta');
+const cantidad = document.querySelector('.cantidad');
+const total = document.querySelector('.valor-total');
+const precioUnitario = document.querySelector('.precio-inicial');
 
-let cantidad = document.querySelector('.cantidad');
-let total = document.querySelector('.valor-total');
+/* ==========================================================================
+   2. ESTADO Y CONSTANTES
+   ========================================================================== */
 
-let valorCantidad = 0;
-cantidad.innerHTML = valorCantidad;
-
+/* Precio unitario fijo del producto */
 const precio = 400000;
-let precioUnitario = document.querySelector('.precio-inicial');
-precioUnitario.innerHTML = precio;
 
-suma.onclick = function() {
-    cantidad.innerHTML = `${++valorCantidad}`;
-    total.innerHTML = `${valorCantidad * precio}`;
+/* Variable de estado: cantidad actual seleccionada por el usuario */
+let valorCantidad = 0;
+
+/* ==========================================================================
+   3. INICIALIZACIÓN DE LA VISTA
+   ========================================================================== */
+
+/* Pintamos el precio base, la cantidad inicial y el total en $0 */
+precioUnitario.textContent = precio;
+cantidad.textContent = valorCantidad;
+total.textContent = 0;
+
+/* ==========================================================================
+   4. FUNCIÓN AUXILIAR (PRINCIPIO DRY)
+   ========================================================================== */
+
+/* Centraliza la actualización del DOM para no repetir lógica en cada botón */
+const actualizarVista = () => {
+  cantidad.textContent = valorCantidad;
+  total.textContent = valorCantidad * precio;
 };
 
-resta.onclick = function() {
-    if (valorCantidad > 0) {
-        valorCantidad--;
-        cantidad.innerHTML = valorCantidad;
-        total.innerHTML = valorCantidad * precio;
-    }
-};
+/* ==========================================================================
+   5. EVENTOS
+   ========================================================================== */
+
+/* Botón suma: incrementa la cantidad y actualiza la vista */
+suma.addEventListener('click', () => {
+  valorCantidad++;
+  actualizarVista();
+});
+
+/* Botón resta: decrementa solo si la cantidad es mayor a 0 */
+resta.addEventListener('click', () => {
+  if (valorCantidad > 0) {
+    valorCantidad--;
+    actualizarVista();
+  }
+});
