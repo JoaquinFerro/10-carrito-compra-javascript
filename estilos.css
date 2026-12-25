@@ -8,6 +8,7 @@
 }
 
 /* Centra la tarjeta en la pantalla y establece la fuente base */
+/* Centra la tarjeta en la pantalla y establece la fuente base */
 body {
   width: 100vw;
   height: 100vh;
@@ -15,6 +16,7 @@ body {
   justify-content: center;
   align-items: center;
   font-family: sans-serif;
+  background-color: #e2efc8; /* Fondo gris muy claro para resaltar la tarjeta */
 }
 
 /* ==========================================================================
