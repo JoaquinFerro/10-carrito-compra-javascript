@@ -1,0 +1,105 @@
+/* ==========================================================================
+   1. RESET Y ESTILOS GLOBALES
+   ========================================================================== */
+
+/* Elimina márgenes por defecto de todos los elementos */
+* {
+  margin: 0;
+}
+
+/* Centra la tarjeta en la pantalla y establece la fuente base */
+body {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: sans-serif;
+}
+
+/* ==========================================================================
+   2. TARJETA DEL PRODUCTO
+   ========================================================================== */
+
+/* Contenedor principal de la tarjeta */
+.card {
+  color: rgba(255, 255, 255, 0.931);
+  width: 280px;
+  height: 420px;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  background: #7ba238;
+  padding: 25px;
+  font-size: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Imagen de la laptop */
+.card .img-card {
+  height: 160px;
+  background-image: url("./laptop.jpg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Título del producto */
+.card h6 {
+  font-size: 1.25rem;
+}
+
+/* Botones de suma y resta */
+.card button {
+  background: #e2a30b;
+  color: white;
+  border-radius: 5px;
+  padding: 5px 8px;
+  width: 2.2rem;
+  border: none;
+  height: 2.2rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+/* Hover y active de botones */
+.card button:hover {
+  background: #c98d07;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.card button:active {
+  background: #a87405;
+}
+
+/* Fila de cantidad: texto a la izquierda, botones centrados en el espacio derecho */
+.cantidad-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.texto-cantidad {
+  flex: 0 0 auto;
+}
+
+.botones {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   3. SECCIÓN DEL TOTAL
+   ========================================================================== */
+
+.total-section {
+  width: 100%;
+  padding-top: 10px;
+  box-sizing: border-box;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  font-weight: bold;
+  font-size: 1.05rem;
+}
